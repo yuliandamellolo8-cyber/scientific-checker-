@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scientific Notation Checker</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #1e3c72, #2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* Animasi background angka */
+.math-bg span {
+    position: absolute;
+    color: rgba(255,255,255,0.1);
+    font-size: 20px;
+    animation: float 10s linear infinite;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh);
+    }
+    to {
+        transform: translateY(-10vh);
+    }
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 350px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    animation: fadeIn 1s ease;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+/* Tombol biru laut */
+button {
+    background: #0077b6;
+    border: none;
+    padding: 10px 25px;
+    color: white;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #023e8a;
+    transform: scale(1.08);
+}
+
+/* Result */
+#result {
+    margin-top: 20px;
+    font-weight: bold;
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.show {
+    opacity: 1 !important;
+}
+
+.yes {
+    color: #00ffcc;
+}
+
+.no {
+    color: #ff6b6b;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9);}
+    to { opacity: 1; transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background angka matematika -->
+<div class="math-bg">
+    <span style="left:10%; animation-delay:0s;">2x10³</span>
+    <span style="left:30%; animation-delay:2s;">5x10⁴</span>
+    <span style="left:50%; animation-delay:4s;">1.2x10⁻²</span>
+    <span style="left:70%; animation-delay:1s;">9x10⁵</span>
+    <span style="left:90%; animation-delay:3s;">3x10⁻¹</span>
+</div>
+
+<!-- Card -->
+<div class="card">
+    <h2>Scientific Notation Checker</h2>
+
+    <input type="text" id="input" placeholder="Contoh: 2x10^3">
+
+    <br>
+    <button onclick="check()">Run</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function check() {
+    let value = document.getElementById("input").value;
+
+    let regex = /^[+-]?\d+(\.\d+)?x10\^[+-]?\d+$/i;
+
+    let result = document.getElementById("result");
+
+    if(regex.test(value)) {
+        result.innerHTML = "✔ Yes, ini notasi ilmiah!";
+        result.className = "yes show";
+    } else {
+        result.innerHTML = "✖ Bukan notasi ilmiah!";
+        result.className = "no show";
+    }
+}
+</script>
+
+</body>
+</html>
